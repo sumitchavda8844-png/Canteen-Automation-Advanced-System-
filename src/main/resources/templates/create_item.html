@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREATE ITEMS</title>
+    <link rel="stylesheet" th:href="@{/css/create-items.css}">
+</head>
+<body>
+    <video autoplay muted loop id="big-vid">
+        <source th:src="@{/css/create-category.mp4}" type="video/mp4">
+    </video>
+
+    <a th:href="@{/menuitem}" class="arrow">
+        <img th:src="@{/css/arrow 1.svg}">
+    </a>
+
+    <div class="wrapper">
+        <form th:action="@{/ADMIN/create-item}" method="post">
+                    <div class="input-box">
+                <input type="text" name="name" placeholder="Item Name">
+                <input type="text" name="description" placeholder="Description">
+                <input type="number" name="price" placeholder="Price">
+                <input type="number" name="categoryId" placeholder="Category ID">
+                <input type="text" name="imageUrl" placeholder="Image Url">
+                <button type="submit">SUBMIT</button>
+                <p style="color: white;">Click to go back : <a th:href="@{/menuitem}">Menu</a></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

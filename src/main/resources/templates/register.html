@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" th:href="@{/css/registerstyle.css}">
+</head>
+<body>
+    <video autoplay muted loop id="big-vid">
+        <source th:src="@{/css/149935-797511795_medium.mp4}" type="video/mp4">
+    </video>
+    <div class="wrapper">
+        <h1>Sign In</h1>
+        <form th:action="@{/register}" method="post">
+            <div class="input-box">
+                <input type="text" id="username" name="username" placeholder="UserName" maxlength="30" required>
+            </div>
+            <div class="input-box">
+                <input type="email" id="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="input-box">
+                <input type="number" id="phonenumber" name="phonenumber" placeholder="PhoneNumber" maxlength="11">
+            </div>
+            <div class="input-box">
+                <input type="text" id="address" name="address" placeholder="address" maxlength="30">
+            </div>
+            <div class="input-box">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            </div>
+            <div class="input-box">
+                <input type="password" id="passwordcon" name="passwordcon" placeholder="Password Confirm" required>
+            </div>
+            <button id="submit" type="submit">Register</button>
+
+            <div class="register-link">
+                <p>Don't Have An Account
+                    <a th:href="@{/login}">Log In</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+<script>
+
+    // Select all input boxes
+document.querySelectorAll('input').forEach(input => {
+  let originalPlaceholder = input.placeholder;
+
+  // Clear when clicked
+  input.addEventListener('focus', () => {
+    input.placeholder = '';
+  });
+
+  // Restore when clicking away
+  input.addEventListener('blur', () => {
+    input.placeholder = originalPlaceholder;
+  });
+});
+
+
+    const submitButton = document.getElementById("submit");
+    submitButton.addEventListener('click',(e)=>{
+        e.preventDefault(); 
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const phonenumber = document.getElementById('phonenumber').value;
+        const address = document.getElementById('address').value
+        const password = document.getElementById('password').value;
+        const passwordcon = document.getElementById('passwordcon').value;
+        const data = {
+            username,
+            email,
+            phonenumber,
+            address,
+            password
+        }
+
+        if (password !== passwordcon) {
+            alert("Password doesn't match");
+            return;
+        }
+
+        fetch('/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => {
+            if (response.ok) {
+                alert("Registered successfully");
+                window.location.href = "/login";
+            } else {
+                alert("Registration failed");
+            }
+        })
+        .catch(error => console.error(error));
+        
+    })
+</script>

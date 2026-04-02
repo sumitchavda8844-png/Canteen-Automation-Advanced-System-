@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENI ITEMS</title>
+    <link rel="stylesheet" href="../static/css/menustyle.css" th:href="@{/css/menustyle.css}">
+</head>
+<body>
+<nav class="navbar">
+    <ul class="nav-list">
+        <li><a th:href="@{/HomePage}">HOME</a></li>
+        <li><a th:href="@{/Category}">CATEGORIES</a></li>
+        <li><a th:href="@{/cart/All-cart}">CART</a></li>
+        <li><a th:href="@{/Order/get-AllOrders}">ORDRE ITEMS</a></li>
+        <li class="logout-li"><form th:action="@{/logout}" method="post"><button type="submit" class="logout-btn">LOGOUT</button></form></li>
+        <div><a th:href="@{/HomePage}" class="logo">Santkrupa</a></div>
+    </ul>
+</nav>
+
+    <h1>Menu Items</h1>
+    <div class="createitem-btn">
+        <a th:href="@{/menuitem/create-page}" sec:authorize="hasAuthority('ROLE_ADMIN')">CRATE ITEMS</a>
+    </div>
+        <a th:href="@{/cart/All-cart}" class="a2">
+            <img th:src="@{/css/cart-alt-2.svg}" alt="cart-img">
+        </a>
+     <div class="main">
+
+        <div class="cart" th:each="mitem : ${menuitems}">
+             <a href="javascript:void(0)"
+                th:attr="data-id=${mitem.id}"
+                onclick="addToCart(this); return false;">
+                <img th:src="${mitem.imageUrl}" class="menuimage">
+            </a>
+            <h2 th:text="${mitem.name}"></h2>
+            <h3 th:text="${mitem.price}"></h3>
+            <p th:text="${mitem.description}"></p>
+            <a href="javascript:void(0)"
+                th:attr="data-id=${mitem.id}"
+                onclick="addToCart(this); return false;"
+                class="order-btn">
+                ADD TO CART
+            </a>
+
+        </div>
+    </div>
+<!-- Toast Message -->
+<div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="check">✔</span>
+    <span class="toast-text">Added to cart</span>
+</div>
+<script>
+    function addToCart(el) {
+        const id = el.getAttribute("data-id");
+        fetch('/cart/add/' + id, { method: 'POST' })
+            .then(res => {
+                if (!res.ok) throw new Error("Failed");
+                return res.text();
+            })
+            .then(() => {
+                showToast("Added to cart");
+            })
+            .catch(() => showToast("Failed to add"));
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        const text = toast.querySelector(".toast-text");
+        text.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 500);
+    }
+</script>
+</body>
+</html>

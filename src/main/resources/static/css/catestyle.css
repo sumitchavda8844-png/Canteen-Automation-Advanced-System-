@@ -1,0 +1,216 @@
+*{
+    margin: 0;
+    padding: 0;
+    
+}
+
+body{
+    background: rgb(249, 249, 249);
+}
+.main{
+    display: flex;
+    overflow-x: auto;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 50px;
+    padding: 20px;
+
+}
+
+.cart{
+    border: 1px solid #ffffff;
+    border-radius: 8px;
+    padding: 15px;
+    background-color:rgb(255, 255, 255);
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 1);
+    transition: 0.3s ease-in-out;
+    min-height: 250px;
+    width: 200px;
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-direction: column;
+    height: 450px;
+
+}
+.cart:hover{
+    padding: 6px 6px;
+
+}
+.cateimage{
+    width: 100%;
+    height: auto;
+    box-shadow: 0 4px 8px rgb(0, 0, 0);
+    border-radius: 5px;
+    cursor: pointer;
+    object-fit:cover;
+    height: 218px;
+}
+
+.cart h2{
+    font-family: sans-serif;
+}
+
+.cart p{
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+.navbar{
+    margin: 0;
+    background-color: rgba(0, 0, 0);
+}
+
+.nav-list{
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    align-items:stretch;   
+}
+nav ul li a{
+    position: relative;
+    color: rgb(255, 255, 255);
+    display: flex;
+    font-family: sans-serif;
+    padding: 1vh 1vh;
+    align-items: center;
+    text-decoration: none;
+    font-size:large;
+    transition: 0.4s ease-in-out;
+}
+
+nav ul li{
+    display: flex;
+    align-items: center;
+}
+
+li a:hover{
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 255);
+}
+.logout-btn{
+    display: inline-flex;
+    align-items: center;
+    font-family:sans-serif;
+    justify-content: center;
+    padding: 1vh 1vh;
+    font-size:large;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.4s ease-in-out;
+}
+
+.logout-btn:hover{
+    color: #000000;
+    background:rgb(255, 255, 255);
+}
+
+.nav-list > div{
+    margin-left: auto;
+    padding: 1vh 5vh;
+}
+
+.logo{
+    text-decoration: none;
+    font-family: 'White Star';
+    color: rgb(255, 255, 255);
+}
+
+@font-face {
+    font-family: 'White Star';
+    src: url('/css/White Star.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.delete_button{
+    margin-top: auto;
+}
+
+.del-cat-btn{
+    background-color: red;
+    color: white;
+    transition: 0.2s ease-in-out;
+    text-decoration: none;
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0.5vh 0.9vh 1vh 0.8vh rgb(0, 0, 0, 0.3);
+    padding: 1vh 1vh;
+    cursor: pointer;
+
+}
+
+.del-cat-btn:hover{
+    background-color: #6e0000;
+    padding: 10px 10px;
+
+}
+
+.toast{
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translate(-50%);
+    background-color: #e6e6e6;
+    color: rgb(86, 237, 86);
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+
+.toast.show{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.toast .check{
+    background-color: aliceblue;
+    color: green;
+    border-radius: 50%;
+    padding: 4px 8px;
+    font-size: 14px;
+}
+
+h1{
+    display: flex;
+    color: rgba(0, 0, 0, 0.795);
+    font-size: 45px;
+    font-family:sans-serif;
+    justify-content: center;
+    width: 100%;
+}
+
+.create-cate-button{
+    width: 100%;
+}
+
+.create-cate-button a {
+    text-decoration: none;
+    background-color: rgb(0, 172, 14);
+    color:white;
+    font-family: sans-serif;
+    padding: 5px 5px;
+    margin: 0 20px;
+    border-radius: 10px;
+    transition: 0.2s ease-in-out;
+}
+.create-cate-button a:hover{
+    background-color: hwb(113 35% 0%);
+    font-size: large;
+    padding: 5px 5px;
+
+}

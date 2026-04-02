@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATEGORY</title>
+    <link rel="stylesheet" href="../static/css/catestyle.css" th:href="@{/css/catestyle.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <ul class="nav-list">
+        <li><a th:href="@{/HomePage}">HOME</a></li>
+        <li><a th:href="@{/Category}" style="background-color: rgb(255, 255, 255); color: black;">CATEGORIES</a></li>
+        <li><a th:href="@{/cart/All-cart}">CART</a></li>
+        <li><a th:href="@{/Order/get-AllOrders}">ORDRE ITEMS</a></li>
+        <li><form th:action="@{/logout}" method="post"><button type="submit" class="logout-btn">LOGOUT</button></form></li>
+        <div><a th:href="@{/HomePage}" class="logo">Santkrupa</a></div>
+    </ul>
+</nav>
+    <h1>Categories</h1>
+
+    <div class="create-cate-button" sec:authorize="hasAuthority('ROLE_ADMIN')">
+        <a th:href="@{/create-category}"> CREATE CATEGORY</a>
+    </div>
+
+    <div class="main">
+        <div class="cart" th:each="cate : ${categories}" th:id="'cat-' + ${cate.id}">
+            <a th:href="@{/menuitem}">
+                <img th:src="${cate.categoryImageUrl}" class="cateimage">
+            </a>
+            <h2 th:text="${cate.name}"></h2>
+            <p th:text="${cate.description}" style="min-height: 72px;"></p>
+            <div class="delete_button" sec:authorize="hasAuthority('ROLE_ADMIN')">
+                <a type="button"
+                        th:attr="data-delete-url=@{/ADMIN/Category/remove/{id}(id=${cate.id})}"
+                        onclick="deletecategory(this.dataset.deleteUrl)"
+                        class="del-cat-btn">
+                    DELETE CATEGORY
+            </a>
+            </div>
+        </div>
+    </div>
+<div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="check">✔</span>
+    <span class="toast-text">Category Deleted</span>
+</div>
+
+<script>
+    function deletecategory(url){
+        fetch(url, { method: "DELETE" })
+
+        .then(response => {
+            if(response.status === 204){
+                const id = url.split("/").pop();
+                document.getElementById("cat-" + id).remove();
+                showToast("delete successfully ");
+            }
+            else if(response.status === 404){
+                    showToast("Category not found");
+        } 
+        else {
+            showToast("Delete failed");
+        }
+    })
+    .catch(error => {
+        console.error(error);
+        showToast("Server error");
+    });
+            }
+    function showToast(msg){
+        const toast = document.getElementById("toast");
+        if (!toast) {
+            return;
+        }
+        const text = toast.querySelector(".toast-text");
+        text.textContent = msg;
+        toast.classList.remove("show");
+        // Force reflow so the animation restarts when called quickly
+        void toast.offsetWidth;
+        toast.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2000)
+    }
+</script>
+</body>
+</html>

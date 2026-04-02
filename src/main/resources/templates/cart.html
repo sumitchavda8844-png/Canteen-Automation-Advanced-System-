@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CART</title>
+    <link rel="stylesheet" href="../static/css/cartstyle.css" th:href="@{/css/cartstyle.css}">
+</head>
+<body>
+<nav class="navbar">
+    <ul class="nav-list">
+        <li><a th:href="@{/HomePage}">HOME</a></li>
+        <li><a th:href="@{/Category}">CATEGORIES</a></li>
+        <li><a th:href="@{/cart/All-cart}" style="background-color: rgb(255, 255, 255); color: black;">CART</a></li>
+        <li><a th:href="@{/Order/get-AllOrders}">ORDER ITEMS</a></li>
+        <li><form th:action="@{/logout}" method="post"><button type="submit"class="logout-btn">LOGOUT</button></form></li>
+        <div><a th:href="@{/HomePage}" class="logo">Santkrupa</a></div>
+    </ul>
+</nav>
+
+    <h1>
+        Cart
+    </h1>
+
+<div class="main">
+    <div th:if="${#lists.isEmpty(items)}">
+        <p>Your cart is empty</p>
+    </div>
+    
+
+    <div class="cart" th:each="citem : ${items}">
+        <img th:src="${citem.menuItem.imageUrl}" class="cartimage">
+        <h2 th:text="${citem.menuItem.name}"></h2>
+        <h3 th:text="${citem.menuItem.price}"></h3>
+        <p>Total Amount = $<span class="line-total" th:attr="data-price=${citem.menuItem.price}" th:text="${citem.menuItem.price * citem.quantity}">0</span></p>
+        <p th:text="${citem.menuItem.description}"></p>
+         <div class="qty-class">
+            <button type="button" onclick="changeQty(this, 1);" th:attr="data-menu-item-id=${citem.menuItem.id}">
+            +
+            </button>
+            <span class="quantity" th:id="'qty-' + ${citem.menuItem.id}" th:text="${citem.quantity}">1</span>
+            <button type="button" onclick="changeQty(this, -1);" th:attr="data-menu-item-id=${citem.menuItem.id}">
+                -
+            </button>
+        </div>    
+    </div>
+
+
+</div>
+<div class="order-btn">
+    <a th:href="@{/Order/get-AllOrders}">ORDER</a>
+</div>
+
+<script>
+function changeQty(button, amount){
+    const menuItemId = button.dataset.menuItemId;
+    const qtyEl = document.getElementById('qty-' + menuItemId);
+    if (!qtyEl) return;
+
+    const currentQty = parseInt(qtyEl.textContent, 10) || 1;
+    let newQty = currentQty + amount;
+
+    if (newQty < 1) return;
+
+    qtyEl.textContent = newQty;
+
+    const cartCard = button.closest('.cart');
+    const lineTotalEl = cartCard ? cartCard.querySelector('.line-total') : null;
+    const price = lineTotalEl ? parseFloat(lineTotalEl.dataset.price) : NaN;
+    if (lineTotalEl && !Number.isNaN(price)) {
+        lineTotalEl.textContent = (price * newQty).toFixed(2);
+    }
+
+    fetch(`/cart/qty?menuItemId=${menuItemId}&quantity=${newQty}`,{
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+            qtyEl.textContent = currentQty;
+            if (lineTotalEl && !Number.isNaN(price)) {
+                lineTotalEl.textContent = (price * currentQty).toFixed(2);
+            }
+            alert("Error updating cart. Please try again.");
+            }
+        });
+}
+</script>
+</body>
+</html>

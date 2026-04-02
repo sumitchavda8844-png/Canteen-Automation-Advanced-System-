@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="/css/style.css" th:href="@{/css/style.css}">
+    
+</head>
+<body>
+    <div class="main-pic">
+        <div class="navbar" style="background:rgba(255, 255, 255);">
+            <h2 class="logo">
+                Santkrupa
+            </h2>
+            <div class="menu">
+                <ul>
+                    <li><a th:href="@{/HomePage}">HOME</a></li>
+                    <li><a th:href="@{/Category}">CATEGORIES</a></li>
+                    <li><a th:href="@{/cart/All-cart}">CART</a></li>
+                    <li><a th:href="@{/Order/get-AllOrders}">ORDRE ITEMS</a></li>
+                    <li><form th:action="@{/logout}" method="post"><button type="submit" class="logout-btn">LOGOUT</button></form></li>
+                    <li><form th:action="@{/register}"><button class="signin-btn">SIGN IN</button></form></li>
+                </ul>
+            </div>
+        </div>
+        <div class="content">
+            <h1>
+                SANTKRUPA CANTEEN
+            </h1>
+            <p class="paragraph">
+                Canteen that gives you food like home food you get in home 
+            </p>
+        </div>  
+    </div>
+    <h2 class="menu-intro-h2">Food Menus</h2>
+    
+    <div class="menu-intro">
+        <div class="item" th:each=" mitem : ${items}">
+            <div class="pic">
+                <img th:src="${mitem.imageUrl}" alt="pic">
+            </div>
+            <div class="other-half">
+                <h4 th:text="${mitem.name}"></h4>
+                <h5 th:text="'$'+${mitem.price}"></h5>
+                <a href="javascript:void(0)"
+                th:attr="data-id=${mitem.id}"
+                onclick="addToCart(this); return false;"
+                class="order-btn">
+                ADD TO CART
+            </a>
+            </div>
+        </div>
+    </div>  
+    <div class="closing">
+        
+    </div>
+
+<script>
+     function addToCart(el) {
+        const id = el.getAttribute("data-id");
+        fetch('/cart/add/' + id, { method: 'POST' })
+            .then(res => {
+                if (!res.ok) throw new Error("Failed");
+                return res.text();
+            })
+            .then(() => {
+                showToast("Added to cart");
+            })
+            .catch(() => showToast("Failed to add"));
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        const text = toast.querySelector(".toast-text");
+        text.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 500);
+    }
+
+</script>
+</body>
+</html>

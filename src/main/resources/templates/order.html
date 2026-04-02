@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Page</title>
+    <link rel="stylesheet" th:href="@{/css/orderstyle.css}">
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-list">
+        <li><a th:href="@{/HomePage}">HOME</a></li>
+        <li><a th:href="@{/Category}">CATEGORIES</a></li>
+        <li><a th:href="@{/cart/All-cart}">CART</a></li>
+        <li><a href="#">ORDRE ITEMS</a></li>
+        <li><form th:action="@{/logout}" method="post"><button type="submit"class="logout-btn">LOGOUT</button></form></li>
+        <div><a th:href="@{/HomePage}" class="logo">Santkrupa</a></div>
+    </ul>
+</nav>
+
+    <h1>
+        Order Page
+    </h1>
+
+<div class="main">
+    <div class="main2">
+    <div class="main2-1">
+        <div class="cart" th:each="citem : ${items}">
+            <img th:src="${citem.menuItem.imageUrl}" class="cartimage">
+            <h2 th:text="${citem.menuItem.name}"></h2>
+            <h3 th:text="'$'+${citem.menuItem.price}"></h3>
+                <div class="qty-class">
+                    <button onclick="plusqty(this);"
+                    th:attr="dataofid = ${citem.menuItem.id}" class="plus-btn">
+                    +
+                    </button>
+                    <p class="quantity" th:text="${'Qty: ' + citem.quantity}"></p>
+                    <button onclick="minusqty(this);"
+                    th:attr="dataofid1 = ${citem.menuItem.id}" class="minus-btn">
+                        -
+                </button>
+                </div>
+                <div class="remove-btn">
+                    <button th:attr="deleId = ${citem.menuItem.id}" class="deleteId" onclick="removeitem(this)">X</button>
+                </div>
+            </div>
+        </div>     
+        <div class="main2-2">
+            <div class="details">
+                <div class="details0">
+                    <p>Current Custemor Name: </p>
+                    <p>Current Customer Email: </p>
+                    <p>Current Customer Number: </p>  
+                    <p>Current Customer Address: </p>
+                </div>
+                <div class="details1">
+                    <span th:text="${userName}"></span>      
+                    <span th:text="${email}"></span>
+                    <span th:text="${number}"></span>
+                    <span th:text="${address}"></span>
+                </div>
+            </div>
+            <div class="address-box">
+                <textarea placeholder="Type Delivery Addres"></textarea>
+                <button type="submit">SUBMIT</button>
+            </div>
+            <div class="total-amount">
+                <p>Your total amount is: </p>
+                <p>$<span id="totalAmount" th:text="${totalAmount}">0</span></p>
+            </div>
+
+            <div class="b-intro">
+                <h3>Click This Button to Conform Order</h3>
+                <button id="placeOrderBtn" onclick="saveOrder()">PLACE ORDER</button>
+            </div>
+        </div>   
+        <!--<p th:text="${citem.menuItem.description}" class="description"></p>-->
+
+    </div>
+    </div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="check">✔</span>
+    <span class="toast-text">Added to cart</span>
+</div>
+<script>
+
+function removeitem(el){
+    const id = el.getAttribute("deleteId");
+    fetch('/Order/deleteitem/' + id , {method: 'POST'})
+    .then(data => {
+      if (!data.orderItemId) return;
+      showToast("Order Successfully Saved");
+    });
+
+}
+
+
+function saveOrder() {
+  fetch('/Order/accept', { method: 'POST' })
+    .then(res => res.json())
+    .then(data => {
+      if (!data.orderItemId) return;
+      showToast("Order Successfully Saved");
+    });
+}
+
+function minusqty(el){
+    const id = el.getAttribute("dataofid1");
+    fetch('/Order/minusqty/' + id,{ method: 'POST'})
+    .then(res => {
+        if(!res.ok) throw new Error("Failed");
+            return res.json();
+    })
+    .then(data => {
+        const qtyText = el.parentElement.querySelector('.quantity');
+        if(qtyText){
+            qtyText.textContent = 'Qty: ' + data.quantity;
+        }
+
+        const totalText = document.getElementById('totalAmount');
+        if(totalText){
+            totalText.textContent = data.totalAmount
+        }
+
+        showToast("Quantity Decreased");
+    })
+    .catch(() => showToast("failed to Decreased"));
+}
+
+function plusqty(el){
+    const id = el.getAttribute("dataofid");
+    fetch('/Order/plusqty/' + id, { method: 'POST'})
+        .then(res => {
+            if (!res.ok) throw new Error("Failed");
+            return res.json();
+        })
+        .then(data => {
+            const qtyText = el.parentElement.querySelector('.quantity');
+            if (qtyText) {
+                qtyText.textContent = 'Qty: ' + data.quantity;
+            }
+
+            const totalText = document.getElementById('totalAmount');
+            if (totalText) {
+                totalText.textContent = data.totalAmount;
+            }
+
+            showToast("Quantity increased");
+        })
+        .catch(() => showToast("Failed to add"));
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    const text = toast.querySelector(".toast-text");
+    if (!text) return;
+    text.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 1000);
+}
+
+function failedShowToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    const text = toast.querySelector(".toast-text");
+    if (!text) return;
+    text.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2000);
+}
+</script>
+</body>
+</html>

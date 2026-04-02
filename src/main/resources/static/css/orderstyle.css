@@ -1,0 +1,327 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+
+body{
+    background: rgb(249, 249, 249);
+}
+
+.main{
+    background: rgb(249, 249, 249);
+}
+
+.main2{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+
+.main2-1{
+    background-color: #d4d4d4;
+    border-radius: 20px;
+    height: 525px;
+    scroll-behavior: auto ;
+    overflow-y: auto;
+}
+
+.cart{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    border: 0.5px solid black;
+    width: 500px;
+    background-color: #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 2px 4px rgb(0,0,0,1);
+    margin: 10px 10px;
+    gap: 8px;
+    padding: 15px 0 ;
+}
+
+.cartimage{
+    object-fit: cover;
+    width: 14vh;
+    width: 97.13px;
+    height: 97.13px;
+    margin: 0px 20px;
+    border: 3px solid black;
+}
+
+.cart h2{
+
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    font-family:sans-serif;
+}
+
+.cart h3{
+    font-size: 20px;
+    display: flex;
+    padding-left: 10px;
+    align-items: center;
+    font-family: sans-serif;
+}
+
+.navbar{
+    margin: 0;
+    background-color: rgb(0, 0, 0);
+}
+
+.nav-list{
+    list-style: none;
+    display: flex;
+    margin: 0;
+    gap: 2rem;
+    align-items: center;
+}
+
+nav ul li a{
+    position: relative;
+    color: rgb(255, 255, 255);
+    display: flex;
+    font-family: sans-serif;
+    padding: 1vh 1vh;
+    align-items: center;
+    text-decoration: none;
+    font-size:large;
+    transition: 0.4s ease-in-out;
+}
+
+nav ul li{
+    display: flex;
+    align-items: center;
+}
+
+
+
+li a:hover{
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 255);
+
+}
+
+.nav-list > div{
+    margin-left: auto;
+    padding: 1vh 5vh;
+}
+
+.logo{
+    text-decoration: none;
+    color:#ffffff;
+    font-family: 'White Star';
+}
+
+@font-face {
+    font-family: 'White Star';
+    src: url('/css/White Star.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.logout-btn{
+    display: inline-flex;
+    align-items: center;
+    color: white;
+    font-family:sans-serif;
+    justify-content: center;
+    padding: 1vh 1vh;
+    font-size: large;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.4s ease-in-out;
+}
+
+.logout-btn:hover{
+    color: #000000;
+    background-color:rgb(255, 255, 255);
+}
+
+.quantity{
+
+    font-family: sans-serif;  
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.qty-class{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-right:19px;
+}
+
+.total-amount{
+    width: auto;
+    display: flex;
+    justify-content: space-between;
+    border:  3px solid black;
+    margin: 40px 20px;
+}
+
+.total-amount p{
+    color:rgb(0, 0, 0);
+    padding: 10px 10px;
+    font-size: 20px;
+}
+
+.total-amount p span{
+    display: inline-block;
+    padding: 0 10px;
+}
+
+.toast{
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translate(-50%);
+    background-color: #d4d4d4;
+    color: rgb(0, 179, 0);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3ms ease;
+    z-index: 9999;
+}
+
+.toast.show{
+    opacity: 1;
+    visibility: visible;
+}
+
+.toast .check{
+    background:white;
+    color: green;
+    border-radius: 80%;
+    padding: 4px 8px;
+    font-size: 25px;
+}
+
+h1{
+    display: flex;
+    color: black;
+    font-size: 45px;
+    font-family:sans-serif;
+    padding: 10px 0;
+    justify-content: center;
+    width: 100%;
+}
+
+.cart button{
+    border: none;
+    outline: none;
+    height: 50px;
+    width: 50px;
+    border-radius: 50px;
+    font-size: 30px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.cart button:hover{
+    font-size: 40px;
+}
+
+.description{
+    padding: 0 20px;
+}
+
+#billBox{
+    display:none; 
+    border:1px solid #ccc; 
+    padding:20px; 
+    margin-top:20px;
+}
+
+.b-intro{
+    display: flex;
+    justify-content: space-evenly;
+    margin: 20px 20px;
+}
+
+#placeOrderBtn{
+    border: none;
+    outline: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    background-color: rgb(255, 185, 35);
+    transition: 0.2s ease-in-out;
+}
+
+#placeOrderBtn:hover{
+    background-color: rgb(243, 166, 0);
+    font-size: 17px;
+}
+
+.b-intro h3{
+    width: max-content;
+}
+
+.details{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    border: 1px solid black;
+    padding: 10px 10px;
+    margin: 50px 30px;
+}
+
+.details p{
+    font-family: sans-serif;
+    font-weight:540;
+    font-size: 17.4px;
+}
+
+.details span{
+    font-weight: 500;
+    display: flex;
+    font-size: 17.4px;
+    padding: 0 10px;
+    font-family: sans-serif;
+    justify-content: flex-end;
+}
+
+.address-box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.address-box textarea{
+    width: 90%;
+    height: 100px;
+    word-break: break-all;  
+    overflow-wrap: break-word;
+    font-size: 15px;
+  /* Optional: keeps the box from being resized by the user */
+    resize: none;
+}
+
+.address-box textarea::placeholder{
+    text-align: center;
+    line-height: 100px;
+}
+
+.address-box button{
+    background-color: #000000;
+    color: #ffffff;
+    font-family: sans-serif;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    padding: 10px 10px;
+}
+
+.address-box button:hover{
+    background-color: #1a1a1a;
+}

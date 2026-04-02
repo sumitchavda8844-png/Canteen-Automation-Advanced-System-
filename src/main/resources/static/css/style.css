@@ -1,0 +1,212 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+.html{
+    width: 100%;
+    overflow-x: hidden;
+}
+body{
+    background: rgb(249, 249, 249);
+}
+
+.main-pic{
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.1)50%,rgba(0,0,0,0.1)50%), url(freepik2.png);
+    background-position: center;
+    background-size: cover;
+    height: 62vh;
+    border-bottom: 4px solid black;
+}
+
+.navbar{
+    width: 100%;
+    padding: 1vh 3vh;
+    gap: 2.5rem;
+    height: auto;
+    margin: auto;
+    display: flex;
+    align-items:center;
+
+}
+.logo{
+    color: rgb(0, 0, 0);
+    font-size: 20px;
+    font-family:'White Star', 'Times New Roman', Times, serif;
+    padding-left: 20px;
+}
+
+@font-face {
+    font-family: 'White Star';
+    src: url('/css/White Star.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+ul{
+    display: flex;
+    list-style: none;
+    gap: 3.5rem;
+}
+
+ul li a{
+    display: flex;
+    justify-content: left;
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    font-family:sans-serif;
+    font-weight: bold;
+    transition: 0.4s ease-in-out;
+}
+
+ul li a:hover{
+    color: rgb(0, 0, 0);
+    font-size: large;
+}
+
+.content{
+    gap: 1rem;
+    color: rgb(255, 255, 255);
+    padding: 20vh 0;
+    display: grid;
+    place-items: center;
+}
+
+.paragraph{
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    letter-spacing: 1.2px;
+    font-weight: bolder;
+    font-size: large;
+    transition: 1s ease-in-out;
+    cursor:grab;
+}
+
+.paragraph:hover{
+    font-size: 30px;
+    background-color: rgb(0, 0, 0);
+}
+
+
+
+.content h1{
+    font-family:'Trebuchet MS';
+    font-size: 8vh;
+    box-shadow: rgba(255, 255, 255);
+    font-weight: bolder;
+    letter-spacing: 0.1vh;
+}
+
+@font-face {
+    font-family: 'angelic';
+    src: url('/css/angelic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.signin-btn{
+    background: none;
+    display: inline-flex;
+    border: none;
+    cursor: pointer;
+    transition: 0.4s ease-in-out;
+    color: rgb(0, 0, 0);
+    font-family:sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.signin-btn:hover{
+    color: rgb(0, 0, 0);
+    font-size: large;
+}
+
+
+.logout-btn{
+    display: inline-flex;
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    font-family:sans-serif;
+    color: rgb(0, 0, 0);
+    transition: 0.4s ease-in-out;
+    cursor: pointer;
+
+}
+
+.logout-btn:hover{
+    color: rgb(0, 0, 0);
+    font-size: large;
+}
+
+
+/* Category intro: ensure the container has a height and correct classname */
+.menu-intro{
+    width: auto;
+    display: grid;
+    place-items: center;
+    gap: 10px;
+    grid-template-columns: repeat(3,1fr);
+    transition: 2ms ease-in-out;
+
+}
+
+.menu-intro-h2{
+    font-family: sans-serif;
+    display:flex;
+    padding: 10px 10px;
+    justify-content: center;
+}
+
+.item{
+    display: flex;
+    width: 300px;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgb(0, 0, 0, 1);
+}
+
+.pic{
+    padding: 10px 10px;
+}
+
+.pic img{
+    object-fit: cover;
+    box-shadow: 0 2px 4px rgb(0, 0, 0);
+    width: 150px;
+    border-radius: 20px;
+    height: 105px;
+}
+.other-half{
+    display:grid;
+    grid-template-columns: repeat(1,1fr);
+}
+
+.other-half h4{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    font-family: sans-serif;
+}
+.other-half h5{
+    display: flex;
+    justify-content:flex-start;
+    align-items: center;
+    font-family: sans-serif;
+}
+.order-btn{
+    font-family: sans-serif;
+    width: max-content;
+    font-size: 11px;
+    padding: 5px 5px;
+    height: max-content;
+    background-color: black;
+    color: white;
+    text-decoration: none;   
+}
+
+.order-btn:hover{
+    background-color: rgba(0, 0, 0, 0.884);
+}

@@ -1,0 +1,256 @@
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+
+body{
+    background: rgb(249, 249, 249);
+}
+
+.main{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.cart{
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #ffffff;
+    padding: 15px;
+    height: 450px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 1);
+    transition: 0.3s ease-in-out;
+
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+.cart:hover{
+    padding: 6px 6px;
+
+}
+
+.menuimage{
+    width: 100%;
+    height: auto;
+    box-shadow: 0 4px 8px rgb(0, 0, 0);
+    border-radius: 5px;
+    cursor: pointer;
+    height: 218px;
+    
+    object-fit: cover;
+}
+
+.cart h2{
+    font-family: sans-serif;
+}
+
+.cart p{
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+.toast{
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translate(-50%);
+    background-color: #d4d4d4;
+    color: rgb(0, 179, 0);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3ms ease;
+    z-index: 9999;
+}
+
+.toast.show{
+    opacity: 1;
+    visibility: visible;
+}
+
+.toast .check{
+    background:white;
+    color: green;
+    border-radius: 80%;
+    padding: 4px 8px;
+    font-size: 25px;
+}
+
+.navbar{
+    list-style-type: none;
+    margin: 0;
+    background-color: rgb(0, 0, 0);
+}
+
+.nav-list{
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+nav ul li a{
+    position: relative;
+    color: rgb(255, 255, 255);
+    display: flex;
+    font-family: sans-serif;
+    padding: 1vh 1vh;
+    align-items: center;
+    text-decoration: none;
+    font-size:large;
+    transition: 0.4s ease-in-out;
+}
+
+nav ul li{
+    display: flex;
+    align-items: center;
+}
+
+li a:hover{
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 255);
+
+}
+.logout-btn{
+    display: inline-flex;
+    align-items: center;
+    color: white;
+    font-family:sans-serif;
+    justify-content: center;
+    padding: 1vh 1vh;
+    font-size: large;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.4s ease-in-out;
+}
+
+.logout-btn:hover{
+    color: #000000;
+    background-color:rgb(255, 255, 255);
+}
+
+li a:hover{
+    color: #000000;
+    background:rgb(255, 255, 255);
+}
+
+.nav-list > div{
+    margin-left: auto;
+    padding: 1vh 5vh;
+}
+
+.logo{
+    text-decoration: none;
+    color:#ffffff;
+    font-family: 'White Star';
+}
+
+@font-face {
+    font-family: 'White Star';
+    src: url('/css/White Star.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.order-btn{
+    text-decoration: none;
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    box-shadow: 0.5vh 0.9vh 1vh 0.8vh rgb(0, 0, 0, 0.3);
+    padding: 1vh 1vh;
+    background-color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
+    transition: 0.2s ease-in-out;
+}
+
+.order-btn:hover{
+    background-color: rgb(24, 24, 24);
+    padding: 5px 5px;
+
+}
+
+h1{
+    display: flex;
+    color: black;
+    font-size: 45px;
+    font-family:sans-serif;
+    justify-content: center;
+    width: 100%;
+}
+
+.createitem-btn{
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+}
+
+.createitem-btn a{
+    text-decoration: none;
+    font-family: sans-serif;
+    background-color: rgb(0, 172, 14);
+    color: white;
+    padding: 4px 5px;
+    margin: 0 20px;
+    border-radius: 8px;
+    height: 20px;
+    transition: 0.2s ease-in-out;
+    
+}
+
+.createitem-btn a:hover{
+    background-color: hwb(113 35% 0%);
+    font-size: large;
+    padding: 5px 6px;
+}
+
+.cart-btn{
+    width: 55px; 
+    height: 50px; 
+    right: 20px;
+    background-color: rgb(0, 172, 14);
+    border-radius: 10px;
+    position:fixed
+}
+
+.a2{
+    position: fixed;
+    right: 30px;
+    top: 60px;
+    border-radius: 10px; 
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 4px 8px rgb(0, 0, 0);
+    transition: 2ms ease-in-out;
+}
+
+.a2:hover{
+    background-color: rgb(0, 172, 14);
+}
+
+.a2 img{
+    height: 50px;
+    padding: 3px 3px;
+    transition: 0.4s ease-in-out;
+}
+.a2 img:hover{
+    height: 55px;
+}
+
+
+
