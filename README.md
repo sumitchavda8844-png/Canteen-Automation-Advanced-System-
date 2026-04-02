@@ -1,4 +1,4 @@
-# Canteen Automation Advanced System
+<img width="1366" height="661" alt="Screenshot 2026-03-19 121800" src="https://github.com/user-attachments/assets/acbf3390-0d7b-4a75-a643-dfefee9da773" /># Canteen Automation Advanced System
 
 A web-based canteen management system built using **Spring Boot**, **Thymeleaf**, **MySQL**, and **Java**.
 
@@ -75,7 +75,6 @@ http://localhost:8080
 
 
 #Screen Shots
-```
-<img width="1366" height="661" alt="Screenshot 2026-03-19 121800" src="https://github.com/user-attachments/assets/1358c0bb-37f4-4217-8867-a8beaa425f5c" />
-<img width="1366" height="648" alt="Screenshot 2026-03-19 123005" src="https://github.com/user-attachments/assets/7ae7af3b-297f-4156-942e-8de4cfe75d7d" />
+<img width="1366" height="661" alt="Screenshot 2026-03-19 121800" src="https://github.com/user-attachments/assets/81d47406-0c15-404a-968b-b43463ddeeeb" />
+
 
